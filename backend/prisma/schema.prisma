@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+    provider      = "prisma-client-js"
+    binaryTargets = ["native"]
+}
+
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+}
+
+enum Department {
+    LITBANG
+}
+
+enum PostType {
+    KEGIATAN
+    KAJIAN
+}
+
+model User {
+    id         String     @id @default(cuid())
+    fullname   String
+    email      String     @unique
+    username   String     @unique
+    password   String
+    department Department
+    createdAt  DateTime   @default(now())
+    updatedAt  DateTime   @updatedAt
+}
+
+model Post {
+    id          String      @id @default(cuid())
+    type        PostType
+    department  Department?
+    title       String
+    description String
+    date        DateTime?
+    createdAt   DateTime    @default(now())
+    updatedAt   DateTime    @updatedAt
+    PostMedia   PostMedia[]
+}
+
+model PostMedia {
+    id        String   @id @default(cuid())
+    posttId   String
+    caption   String?
+    path      String
+    createdAt DateTime @default(now())
+
+    post Post @relation(fields: [posttId], references: [id], onDelete: Cascade)
+}
