@@ -1,0 +1,26 @@
+{
+  "name": "BEM KM UGM 2025",
+  "short_name": "BEM KM UGM",
+  "description": "Website resmi BEM KM UGM 2025 - Badan Eksekutif Mahasiswa Keluarga Mahasiswa UGM",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1f1a11",
+  "theme_color": "#1f1a11",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/bemkm25-og-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/bemkm25-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["education", "organization", "university"],
+  "lang": "id",
+  "dir": "ltr"
+}
