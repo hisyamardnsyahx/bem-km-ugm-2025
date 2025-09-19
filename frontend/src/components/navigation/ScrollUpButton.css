@@ -1,0 +1,31 @@
+.scroll-up-button {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.scroll-up-button img {
+  width: 86px;
+  height: 86px;
+}
+
+.scroll-up-button:hover {
+  background-color: transparent;
+}
+
+.scroll-up-button.visible {
+  opacity: 1;
+  visibility: visible;
+}
