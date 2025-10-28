@@ -1,0 +1,10 @@
+services:
+  frontend:
+    image:
+      hub.ugm.id/ditmawa/bemkm/bemkm_fe:latest
+    ports:
+      - "8090:8080"
+    env_file:
+      - stack.env
+    environment:
+      NODE_ENV: production

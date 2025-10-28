@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cromlin-bold: "Cromlin-Bold", "sans-serif";
+  --font-cromlin-regular: "Cromlin-Regular", "sans-serif";
+  --font-cromlin-medium-regular: "Cromlin-MediumRegular", "sans-serif";
+  
+  --font-poppins: Poppins, sans-serif;
+  --font-inter: Inter, sans-serif;
+
+  --border-radius-25: 25px;
+
+  --color-gold-1: #DBBA7B;
+  --color-gold-2: #BC9A56;
+  --color-gold-3: #E6CCAF;
+
+  --color-purple-1: #9A4581;
+
+  --color-white-1: #FDF8F3;
+
+  --color-black-1: #1B1B1B;
+  --color-black-2: #222222;
+
+  --gradient-gold: linear-gradient(90deg, #DBBA7B 0%, #BC9A56 100%);
+
+}
+
+
+
+/* Article Style Markdown */
+.article-content {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.8;
+  color: #FDF8F3;
+}
+
+.article-content ::selection {
+  background-color: #DBBA7B;
+  color: #1B1B1B;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+.ql-align-center {
+  text-align: center;
+}
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-indent-1 {
+  padding-left: 2em;
+}
+.ql-indent-2 {
+  padding-left: 4em;
+}
+
+.article-content p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.article-content ol {
+  list-style: none;
+  counter-reset: main-counter;
+  padding-left: 1.5em;
+  margin-left: 0;
+}
+
+.article-content ol > li:not([class*="ql-indent"]) {
+  counter-increment: main-counter;
+  position: relative;
+  padding-left: 2em;
+}
+.article-content ol > li:not([class*="ql-indent"])::before {
+  content: counter(main-counter) ". ";
+  position: absolute;
+  left: 0;
+  color: #DBBA7B;
+  font-weight: 700;
+}
+
+.article-content ol > li.ql-indent-1 {
+  counter-increment: sub-counter;
+  counter-reset: sub-sub-counter;
+  position: relative;
+  padding-left: 4em;
+}
+.article-content ol > li.ql-indent-1::before {
+  content: counter(sub-counter, lower-alpha) ". ";
+  position: absolute;
+  left: 1.5em;
+  color: #DBBA7B;
+  font-weight: 700;
+}
+
+.article-content ol > li.ql-indent-2 {
+  counter-increment: sub-sub-counter;
+  position: relative;
+  padding-left: 6em;
+}
+.article-content ol > li.ql-indent-2::before {
+  content: counter(sub-sub-counter, lower-roman) ". ";
+  position: absolute;
+  left: 3em;
+  color: #DBBA7B;
+  font-weight: 700;
+}
+
+.article-content blockquote {
+  border-left: 4px solid #DBBA7B;
+  padding-left: 1em;
+  margin-left: 0;
+}
+
+.article-content a {
+  color: #D8B993;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.article-content a:hover {
+  color: #BC9A56;
+}
+
+.article-content strong {
+  font-weight: 700;
+  color: #DBBA7B;
+}
+.article-content em {
+  font-style: italic;
+}
+.article-content u {
+  text-decoration: underline;
+}
+.article-content s {
+  text-decoration: line-through;
+}
+
+.article-content h1 {
+  font-size: 2.25rem;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 700;
+}
+.article-content h2 {
+  font-size: 1.875rem;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+.article-content h3 {
+  font-size: 1.5rem;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .ql-indent-1 {
+    padding-left: 1.5em;
+  }
+  .ql-indent-2 {
+    padding-left: 3em;
+  }
+}
+
+
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+
+
+/* ChatBot Style */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.input-field-transition {
+  transition: margin-right 0.3s ease-in-out;
+}
+
+.send-button-enter {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.option-button {
+  transition: all 0.2s ease-in-out;
+}
+
+.option-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.attachment-preview-container {
+  position: relative;
+  background-color: #4a4a4a;
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.preview-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.file-icon-preview {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #5A5A5A;
+  color: white;
+  border-radius: 5px;
+  font-size: 24px;
+}
+.remove-attachment-btn {
+  background: none;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 5px;
+}
+.message-attachment-wrapper {
+  margin-top: 8px;
+}
+.file-in-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(0,0,0,0.2);
+  padding: 8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+
+
+/* Skeleton animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+
+
+/* Bagan Masking */
+.scroll-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 100px
+    black calc(100% - 100px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 80px,
+    black calc(100% - 80px),
+    transparent
+  );
+}
+
+
+
+/* Loading Animation */
+@keyframes ripple {
+  from {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.ripple-delay {
+  animation: ripple 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
