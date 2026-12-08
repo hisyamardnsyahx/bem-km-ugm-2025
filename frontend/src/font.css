@@ -1,0 +1,27 @@
+@font-face {
+    font-family: 'Cromlin-Bold';
+    src: url('./assets/font/Cromlin/FONTSPRINGDEMO-CromlinBold.woff2') format('woff2'),
+        url('./assets/font/Cromlin/FONTSPRINGDEMO-CromlinBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cromlin-Regular';
+    src: url('./assets/font/Cromlin/FONTSPRINGDEMO-CromlinRegular.woff2') format('woff2'),
+        url('./assets/font/Cromlin/FONTSPRINGDEMO-CromlinRegular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cromlin-MediumRegular';
+    src: url('./assets/font/Cromlin/FONTSPRINGDEMO-CromlinMediumRegular.woff2') format('woff2'),
+        url('./assets/font/Cromlin/FONTSPRINGDEMO-CromlinMediumRegular.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
