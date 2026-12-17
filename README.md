@@ -2,6 +2,10 @@
 
 Official web platform repository for **BEM KM UGM 2025**, organized as a clean monorepo containing the React + Vite frontend and NestJS + Prisma backend.
 
+## Tampilan UI
+
+![Tampilan beranda BEM KM UGM 2025](docs/screenshots/bem.png)
+
 ---
 
 ## Repository Structure
